@@ -1,0 +1,12 @@
+{
+  "name": "IQC AI-Native Architecture",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "IQC Shop" } },
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium && (npm install -g @anthropic-ai/claude-code || true)",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-playwright.playwright"]
+    }
+  }
+}

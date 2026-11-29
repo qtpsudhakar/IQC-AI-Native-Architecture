@@ -1,0 +1,10 @@
+# Rules for the tests folder
+
+- Spec files are named after their feature: `tests/<feature>.spec.ts`, or
+  `tests/<feature>-<area>.spec.ts` when one feature needs more than one file.
+- Tag every test with the rule it covers: `{ tag: '@rule-2' }`. `npm run coverage` reads the tags.
+- Import `test` and `expect` from `./fixtures`, not from `@playwright/test`.
+- Page objects live in `tests/pages/`. Add a method there before repeating steps in a test.
+- Test names state the rule: `'SAVE10 gives 10% off'`, not `'test coupon 1'`.
+- Every test asserts the total or the message from `docs/features/coupons.md`.
+- A healer may fix a locator or a wait. It may not touch an `expect(...)` line.
