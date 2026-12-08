@@ -23,6 +23,6 @@ export class CheckoutPage {
 
   async applyCoupon(code: string) {
     await this.page.getByLabel('Coupon code').fill(code);
-    await this.page.getByRole('button', { name: 'Apply coupon' }).click();
+    await this.page.getByRole('button', { name: 'Apply', exact: true }).click();
   }
 }

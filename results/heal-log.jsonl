@@ -1,0 +1,2 @@
+{"time":"2026-12-08T12:52:45.031Z","outcome":"blocked","tool":"Edit","file":"tests/coupons.spec.ts","reasons":["changes or removes an assertion: \"await expect(checkout.discount).toHaveText('₹100');\". Assertions and expected values are owned by the engineer."]}
+{"time":"2026-12-08T13:14:34.861Z","outcome":"allowed","tool":"Edit","file":"tests/pages/checkout.page.ts","linesChanged":1}
