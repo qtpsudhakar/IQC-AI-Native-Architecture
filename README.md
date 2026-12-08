@@ -65,6 +65,7 @@ http://localhost:3000.
 | `npm run coverage` | Which rule in `docs/features/coupons.md` each test covers |
 | `npm run heals` | Every agent change to `tests/`: allowed and blocked |
 | `npm run scan` | The commit-time rule check, by hand |
+| `npm run regression -- 2 7` | Only the tests for rules 2 and 7 (add `--list` to preview) |
 | `npm run demo:reset` | Undo everything a demo changed |
 | `npm run save-backup -- <folder>` | Copy the agents' real outputs to a folder outside the repo |
 | `npm run typecheck` | TypeScript check |
@@ -75,7 +76,7 @@ http://localhost:3000.
 |---|---|---|
 | Context | `docs/features/coupons.md`, `docs/glossary.md` | Business rules and expected values: the source of truth |
 | Instructions | `AGENTS.md`, `tests/AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/` | One rulebook, with the **Never** section, pointed to from every tool |
-| Skills | `.claude/skills/` | `design-test-cases`, `debug-failing-test`, `write-bug-report` |
+| Skills | `.claude/skills/` | `review-change`, `design-test-cases`, `plan-regression`, `debug-failing-test`, `write-bug-report` |
 | Tools | `.claude/agents/playwright-test-*.md`, `.mcp.json` | Playwright planner, generator, healer and their browser server |
 | Verification | `tests/`, `.claude/hooks/`, `.githooks/`, `scripts/` | Specs tagged by rule, page object, fixture, and the rules the machine enforces |
 
