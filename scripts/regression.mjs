@@ -13,6 +13,6 @@ if (!criteria.length) {
 }
 const grep = `@AC-(${criteria.join('|')})\\b`;
 console.log(`Regression for AC-${criteria.join(', AC-')}: --grep "${grep}"`);
-const r = spawnSync('npx', ['playwright', 'test', 'tests/checkout-coupon.spec.ts', 'tests/checkout-coupon-criteria.spec.ts', '--grep', grep, ...rest],
+const r = spawnSync('npx', ['playwright', 'test', '--grep', grep, ...rest],
   { stdio: 'inherit', shell: process.platform === 'win32' });
 process.exit(r.status ?? 1);
