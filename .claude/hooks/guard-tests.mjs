@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Claude Code PreToolUse hook: blocks edits to tests/ that break the Never rules in AGENTS.md.
+// Claude Code PreToolUse hook: a quality gate that blocks edits to tests/ breaking the Never list in AGENTS.md.
 // Reads the tool call as JSON on stdin. Exit code 2 blocks the call; the message goes back to the agent.
 // Blocked attempts are written to results/heal-log.jsonl.
 import { readFileSync } from 'node:fs';
-import { checkTestChange, isTestFile } from '../../scripts/test-rules.mjs';
+import { checkTestChange, isTestFile } from '../../scripts/quality-gates.mjs';
 import { logHeal } from '../../scripts/heal-log.mjs';
 
 let input;

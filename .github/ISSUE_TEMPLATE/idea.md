@@ -6,6 +6,6 @@ labels: enhancement
 
 **The idea:**
 
-**Which talk idea it teaches** (rules, healing, roles, handoffs, gates…):
+**Which talk idea it teaches** (the spec, healing, roles, handoffs, quality gates…):
 
 **How someone would know it worked:**

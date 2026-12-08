@@ -26,4 +26,4 @@ reason about causes. (Idea credit: DanielRazal/qa-agent-team. See CREDITS.md.)
    - Test defect: fix the locator or the wait only. Never an `expect(...)` line.
    - Environment issue: report it; do not change code.
 6. Write a short note: test name, classification, evidence (expected, received,
-   trace path, the rule in docs/features), and what you changed (or "nothing").
+   trace path, the acceptance criterion in docs/features), and what you changed (or "nothing").

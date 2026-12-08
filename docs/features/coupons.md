@@ -1,6 +1,7 @@
 # Coupons at checkout
 
-The source of truth for coupon behaviour. Tests assert these rules.
+The spec for coupon behaviour: the source of truth for expected values.
+Tests assert these acceptance criteria (AC-1 to AC-7).
 If the app and this document disagree, the app has a defect until a person
 (the product owner) says otherwise.
 
@@ -20,7 +21,10 @@ If the app and this document disagree, the app has a defect until a person
 | FLAT100    | Flat amount | ₹100  | ₹500             | Active  |
 | EXPIRED20  | Percentage  | 20%   | none             | Expired |
 
-## Rules
+## Acceptance criteria
+
+Numbered as AC-1 to AC-7. Tests carry the tag of the criterion they cover, for example `@AC-2`.
+
 
 1. Discount for a percentage coupon = subtotal × percentage, rounded to the nearest rupee.
 2. A coupon is applied **once**. Total = subtotal − discount.

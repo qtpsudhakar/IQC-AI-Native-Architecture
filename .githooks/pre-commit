@@ -1,4 +1,4 @@
 #!/bin/sh
-# Runs the same test rules as the Claude Code hook, for every tool and every person.
+# Runs the same quality gates as the Claude Code hook, for every tool and every person.
 # Installed by `npm install` (the "prepare" script sets git's hooks path to .githooks).
 node scripts/scan-tests.mjs

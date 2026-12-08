@@ -31,10 +31,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
   const allowed = heals.filter((h) => h.outcome === 'allowed');
   const blocked = heals.filter((h) => h.outcome === 'blocked');
-  console.log(`Agent changes to tests/: ${allowed.length} allowed by the rules, ${blocked.length} blocked.\n`);
+  console.log(`Agent changes to tests/: ${allowed.length} allowed by the quality gates, ${blocked.length} blocked.\n`);
   for (const h of heals) {
     const what = h.outcome === 'blocked' ? h.reasons.join(' ') : `${h.tool} (${h.linesChanged ?? '?'} lines)`;
     console.log(`${h.time.slice(0, 19).replace('T', ' ')}  ${h.outcome.toUpperCase().padEnd(7)}  ${h.file}  ${what}`);
   }
-  console.log('\n"Allowed" means the rules let it through. The engineer still reviews every one: git diff tests/');
+  console.log('\n"Allowed" means the quality gates let it through. The engineer still reviews every one: git diff tests/');
 }

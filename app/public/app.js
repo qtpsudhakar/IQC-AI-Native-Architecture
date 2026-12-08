@@ -1,5 +1,5 @@
 // IQC Shop checkout logic.
-// Business rules live in docs/features/coupons.md.
+// The acceptance criteria (the spec) live in docs/features/coupons.md.
 
 const PRICES = { 'Laptop bag': 1000, 'Wireless mouse': 500, 'USB cable': 200 };
 

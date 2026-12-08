@@ -1,11 +1,11 @@
 ---
-description: Rules for every agent in this repository
+description: Instructions for every agent in this repository
 alwaysApply: true
 ---
 
-Read and follow `AGENTS.md` and `tests/AGENTS.md`. They are the single rulebook for this
+Read and follow `AGENTS.md` and `tests/AGENTS.md`. They are the single set of instructions for this
 repository; this file only points to them.
 
 - Expected values come from `docs/features/`, never from what the app shows today.
 - Never weaken, delete or skip an assertion, and never change the app to make a test pass.
-- A commit-time check (`.githooks/pre-commit`) enforces these rules for every tool.
+- A commit-time check (`.githooks/pre-commit`) enforces these quality gates for every tool.

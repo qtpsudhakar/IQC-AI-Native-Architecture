@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node app/server.js",
     "test": "playwright test tests/checkout-coupon.spec.ts",
-    "test:all": "playwright test tests/checkout-coupon.spec.ts tests/checkout-coupon-rules.spec.ts",
+    "test:all": "playwright test tests/checkout-coupon.spec.ts tests/checkout-coupon-criteria.spec.ts",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "coverage": "node scripts/coverage.mjs",

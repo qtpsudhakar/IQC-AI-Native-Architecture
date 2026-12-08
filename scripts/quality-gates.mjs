@@ -1,4 +1,4 @@
-// The "Never" rules from AGENTS.md that a machine can check, shared by
+// Quality gates: the "Never" items from AGENTS.md that a machine can check, shared by
 // .claude/hooks/guard-tests.mjs (before an agent writes) and scripts/scan-tests.mjs (before a commit).
 // Idea credit: Ivan Davidov's agentic-playwright (write-time hook + commit-time scan). See CREDITS.md.
 

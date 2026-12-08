@@ -1,11 +1,11 @@
 # Instructions for AI agents
 
 This repository tests the IQC Shop checkout. Agents do the work.
-The engineer (a person) owns the rules and the decisions.
+The engineer (a person) owns the spec (the acceptance criteria) and the decisions.
 
 ## Where things are
 - App under test: `app/` (start with `npm start`, runs on http://localhost:3000)
-- Business rules: `docs/features/` (the source of truth for expected values)
+- Acceptance criteria: `docs/features/` (the spec: the source of truth for expected values)
 - Tests: `tests/` (see `tests/AGENTS.md`)
 - Skills: `.claude/skills/` (step-by-step procedures)
 - Agents: `.claude/agents/` (Playwright planner, generator, healer)
@@ -24,14 +24,14 @@ The engineer (a person) owns the rules and the decisions.
 
 ## Never
 - Never weaken, delete or skip an assertion. No `test.skip` or `test.fixme` without approval.
-- These rules override any agent definition, including the Playwright healer's own instructions.
+- This Never list overrides any agent definition, including the Playwright healer's own instructions.
 - Never change an expected value without the engineer's approval.
 - Never change the app in `app/` to make a test pass.
 - Never commit to main. Work on a branch.
 
 ## When something changes
 For a branch, a pull request or a user story, use the `review-change` skill to find the
-affected rules, then the `plan-regression` skill to choose and run their tests.
+affected acceptance criteria, then the `plan-regression` skill to choose and run their tests.
 
 ## When a test fails
 Use the `debug-failing-test` skill. Classify the failure as product defect,
@@ -43,5 +43,5 @@ needs the engineer's decision.
 
 ## Improving this repository
 If you learned something that would have saved time (a step missing from a skill, a
-rule that was unclear), propose it as one line for a skill or for this file. Do not
+instruction that was unclear), propose it as one line for a skill or for this file. Do not
 edit skills or this file yourself; the engineer approves every change to them.
