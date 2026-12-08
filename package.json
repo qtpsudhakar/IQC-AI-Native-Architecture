@@ -2,20 +2,10 @@
   "name": "iqc-ai-native-architecture",
   "version": "1.0.0",
   "private": true,
-  "description": "Indian QA Club sample: an AI-native test architecture on one Playwright coupon checkout.",
+  "description": "IQC Shop: a small shop with a coupon checkout. The plain version, before the repository is made AI-native.",
   "scripts": {
     "start": "node app/server.js",
-    "test": "playwright test tests/checkout-coupon.spec.ts",
-    "test:all": "playwright test tests/checkout-coupon.spec.ts tests/checkout-coupon-criteria.spec.ts",
-    "report": "playwright show-report",
-    "typecheck": "tsc --noEmit",
-    "coverage": "node scripts/coverage.mjs",
-    "heals": "node scripts/heal-log.mjs",
-    "scan": "node scripts/scan-tests.mjs",
-    "regression": "node scripts/regression.mjs",
-    "demo:reset": "node scripts/demo-reset.mjs",
-    "save-backup": "node scripts/save-backup.mjs",
-    "prepare": "git config core.hooksPath .githooks || exit 0"
+    "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
