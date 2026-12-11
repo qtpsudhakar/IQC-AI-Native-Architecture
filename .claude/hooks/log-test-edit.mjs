@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Claude Code PostToolUse hook: records every edit to tests/ that went through, in results/heal-log.jsonl.
 import { readFileSync } from 'node:fs';
-import { isTestFile } from '../../scripts/test-rules.mjs';
+import { isTestFile } from '../../scripts/quality-gates.mjs';
 import { logHeal } from '../../scripts/heal-log.mjs';
 
 let input;

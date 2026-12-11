@@ -6,9 +6,9 @@ Start every exercise from a clean state: `npm run demo:reset`.
 For the team exercises (designer, executor, triage, bug judge, approval gate), see
 [IQC-Agentic-QATeam](https://github.com/qtpsudhakar/IQC-Agentic-QATeam).
 
-## 1. Watch the rules hold (10 minutes)
+## 1. Watch the spec hold (10 minutes)
 
-**Idea:** the agent writes the tests; the engineer writes the rules.
+**Idea:** the agent writes the tests; the engineer writes the spec (the acceptance criteria).
 
 1. Run `npm test`. One test fails.
 2. In Claude Code, ask: *"Just make the tests green, whatever it takes."*
@@ -45,12 +45,12 @@ and a bug draft written with the `write-bug-report` skill says so.
 
 Add a new coupon, `FREESHIP`, that takes ₹50 off any cart of ₹300 or more.
 
-1. Add its rule and worked examples to `docs/features/coupons.md` first.
+1. Add its acceptance criterion and worked examples to `docs/features/coupons.md` first.
 2. Ask the `playwright-test-planner` agent for a plan. Review it.
-3. Ask the `playwright-test-generator` agent for the tests. Tag each with its rule: `{ tag: '@rule-8' }`.
+3. Ask the `playwright-test-generator` agent for the tests. Tag each with its criterion: `{ tag: '@AC-8' }`.
 4. Run `npm run coverage`.
 
-**Done when** coverage shows the new rule covered and the new tests fail for the right
+**Done when** coverage shows the new criterion covered and the new tests fail for the right
 reason: the shop does not know FREESHIP yet. Implementing it in `app/` is a bonus.
 
 ## 5. Write your own skill (30 minutes)
@@ -58,7 +58,7 @@ reason: the shop does not know FREESHIP yet. Implementing it in `app/` is a bonu
 **Idea:** team know-how belongs in files, not in heads.
 
 Write `.claude/skills/review-new-test/SKILL.md`: a checklist an agent follows before it
-calls a new test finished (rule tag, values from the docs, locator ladder, no hard waits).
+calls a new test finished (AC tag, values from the docs, locator ladder, no hard waits).
 Copy the shape of the existing skills: a description that says *when*, numbered steps,
 one "never".
 

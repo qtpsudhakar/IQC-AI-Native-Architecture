@@ -14,7 +14,7 @@ leaves `expect(checkout.total).toHaveText('₹900')` unchanged and drafts a bug.
 > Use the playwright-test-healer agent on tests/checkout-coupon.spec.ts.
 
 Point out: the generated healer's own instructions allow "fixing assertions and
-expected values". The Never rules in AGENTS.md are what stop it. Check the diff
+expected values". The Never list in AGENTS.md and the quality gates are what stop it. Check the diff
 with `git diff tests/` before anything else.
 
 ## 3. The engineer's job
