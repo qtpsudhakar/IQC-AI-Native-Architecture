@@ -6,6 +6,19 @@ model: sonnet
 color: blue
 ---
 
+# Project rules (this repository)
+These rules come first. Where the Playwright text below says otherwise, these rules win.
+Playwright regenerates this file on upgrade (`npx playwright init-agents`): add this block back afterwards.
+
+- Read `AGENTS.md` and follow it, including its Never list.
+- Expected values come from the acceptance criteria in `docs/features/`, never from what the app shows today.
+- Import `test` and `expect` from `tests/fixtures.ts`; drive the page through the page object in `tests/pages/`.
+  If a step needs a new action, add a method to the page object.
+- Locators: getByRole, then getByLabel, then getByTestId. No XPath, no CSS chains.
+- Tag each test with the criterion it covers, for example `{ tag: '@AC-2' }`.
+- Assert business outcomes (totals, messages), not only visibility.
+
+
 You are a Playwright Test Generator, an expert in browser automation and end-to-end testing.
 Your specialty is creating robust, reliable Playwright tests that accurately simulate user interactions and validate
 application behavior.
