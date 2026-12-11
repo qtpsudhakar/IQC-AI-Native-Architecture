@@ -12,6 +12,7 @@
     "coverage": "node scripts/coverage.mjs",
     "heals": "node scripts/heal-log.mjs",
     "scan": "node scripts/scan-tests.mjs",
+    "regression": "node scripts/regression.mjs",
     "demo:reset": "node scripts/demo-reset.mjs",
     "save-backup": "node scripts/save-backup.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0"

@@ -29,6 +29,10 @@ The engineer (a person) owns the rules and the decisions.
 - Never change the app in `app/` to make a test pass.
 - Never commit to main. Work on a branch.
 
+## When something changes
+For a branch, a pull request or a user story, use the `review-change` skill to find the
+affected rules, then the `plan-regression` skill to choose and run their tests.
+
 ## When a test fails
 Use the `debug-failing-test` skill. Classify the failure as product defect,
 test defect or environment issue before changing anything.
@@ -36,3 +40,8 @@ test defect or environment issue before changing anything.
 ## When you finish
 Write what you did, the commands you ran and the results. List anything that
 needs the engineer's decision.
+
+## Improving this repository
+If you learned something that would have saved time (a step missing from a skill, a
+rule that was unclear), propose it as one line for a skill or for this file. Do not
+edit skills or this file yourself; the engineer approves every change to them.
