@@ -12,15 +12,16 @@ same foundation: [IQC-Agentic-QATeam](https://github.com/qtpsudhakar/IQC-Agentic
 ```mermaid
 flowchart TB
     E(["Engineer<br/>writes the spec, owns the verdict"])
-    subgraph Arch["The repository: five foundations"]
-        G["Verification gate<br/>hooks + pre-commit + human review"]
-        A["AI agent<br/>Playwright planner, generator, healer"]
-        I["Instructions<br/>AGENTS.md"] --- S["Skills<br/>.claude/skills"] --- T["Tools<br/>Playwright, MCP, Git"]
-        C["Context<br/>docs/features: acceptance criteria and expected values"]
-        C --> I & S & T --> A --> G
+    subgraph Arch["The box: seven parts in the repository"]
+        I["1. Instructions<br/>AGENTS.md"] --- S["2. Skills<br/>.claude/skills"] --- C["3. The spec<br/>docs/features"]
+        A["4. Agents<br/>planner, generator, healer"] --- T["5. Connected tools<br/>Playwright MCP, CLI"]
+        G["6. Quality gates<br/>hooks, pre-commit, CI"] --- V["7. Evidence<br/>@AC tags, coverage, traces, bug drafts"]
+        I & S & C --> A
+        A --> G
+        T --> V
     end
-    E -->|writes| I & S & C
-    E -->|decides| G
+    E -->|writes| C
+    V -->|reviewed by| E
 ```
 
 Try it without installing anything: open the repository in **GitHub Codespaces** or a
@@ -65,22 +66,27 @@ http://localhost:3000.
 | `npm run coverage` | Which acceptance criterion (AC-n) in `docs/features/coupons.md` each test covers |
 | `npm run heals` | Every agent change to `tests/`: allowed and blocked |
 | `npm run scan` | The commit-time quality gate, by hand |
+| `npm run check:pages` | Page objects against `docs/standards/page-objects.md` |
 | `npm run regression -- 2 7` | Only the tests for AC-2 and AC-7 (add `--list` to preview) |
 | `npm run demo:reset` | Undo everything a demo changed |
 | `npm run save-backup -- <folder>` | Copy the agents' real outputs to a folder outside the repo |
 | `npm run typecheck` | TypeScript check |
 
-## The five foundations in this repository
+## The seven parts in this repository
 
-| Foundation | Path | What it holds |
+| Part | Path | What it holds |
 |---|---|---|
-| Context | `docs/features/coupons.md`, `docs/glossary.md` | Acceptance criteria and expected values: the spec, the source of truth |
-| Instructions | `AGENTS.md`, `tests/AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/` | One set of instructions, with the **Never** section, pointed to from every tool |
-| Skills | `.claude/skills/` | `review-change`, `design-test-cases`, `plan-regression`, `debug-failing-test`, `write-bug-report` |
-| Tools | `.claude/agents/playwright-test-*.md`, `.mcp.json` | Playwright planner, generator, healer and their browser server |
-| Verification | `tests/`, `.claude/hooks/`, `.githooks/`, `scripts/` | Specs tagged by acceptance criterion (`@AC-n`), page object, fixture, and the quality gates |
+| 1. Instructions | `AGENTS.md`, `tests/AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/` | One handbook, with the **Never** section, pointed to from every tool |
+| 2. Skills | `.claude/skills/` | `review-change`, `design-test-cases`, `plan-regression`, `debug-failing-test`, `write-bug-report` |
+| 3. The spec | `docs/features/coupons.md`, `docs/glossary.md` | Acceptance criteria and expected values: the source of truth |
+| 4. Agents | `.claude/agents/playwright-test-*.md` | Playwright planner, generator and healer, each with a project rules block |
+| 5. Connected tools | `.mcp.json`, `package.json` | Playwright MCP (the live browser) and the command line |
+| 6. Quality gates | `.claude/hooks/`, `.githooks/`, `scripts/`, `.github/workflows/` | Checks on every change to `tests/`, with no AI |
+| 7. Evidence | `specs/`, `results/`, `bugs/`, the `@AC-n` tags | Plans, coverage per criterion, run results and bug drafts for the engineer to review |
 
-Also: `prompts/` (the live demo prompts) and `exercises/` (five exercises to try afterwards).
+The box wraps an ordinary Playwright framework: `tests/` holds the specs, the fixture and the page object.
+
+Also: `docs/standards/page-objects.md` (how page objects are written), `prompts/` (the live demo prompts) and `exercises/` (five exercises to try afterwards).
 
 ## The demos
 
@@ -97,7 +103,8 @@ healer may fix that locator; the SAVE10 test must still fail for the real reason
 | Where | When | What it blocks |
 |---|---|---|
 | `.claude/hooks/guard-tests.mjs` | Before Claude Code writes a file in `tests/` | A changed or removed `expect(...)`, `waitForTimeout`, XPath, `test.skip`, `test.fixme` |
-| `.githooks/pre-commit` → `scripts/scan-tests.mjs` | Before any commit, from any tool or person | The same checks |
+| `.githooks/pre-commit` → `scripts/scan-tests.mjs` | Before any commit, from any tool or person | The same checks, and the page object standards (`scripts/check-pages.mjs`) |
+| `.github/workflows/tests.yml` → `scripts/scan-tests.mjs origin/main` | In CI, for the branch you run it on | The same checks, on everything the branch changed in `tests/` |
 
 Locator fixes go through. Every change and every blocked attempt is logged:
 `npm run heals`. "Allowed by the quality gates" still means the engineer reviews it.
