@@ -12,13 +12,14 @@
     "coverage": "node scripts/coverage.mjs",
     "heals": "node scripts/heal-log.mjs",
     "scan": "node scripts/scan-tests.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "regression": "node scripts/regression.mjs",
     "demo:reset": "node scripts/demo-reset.mjs",
     "save-backup": "node scripts/save-backup.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
   },
