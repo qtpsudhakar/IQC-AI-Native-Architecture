@@ -65,9 +65,11 @@ http://localhost:3000.
 | `npm run test:all` | Every coupon acceptance criterion, both spec files |
 | `npm run coverage` | Which acceptance criterion (AC-n) in `docs/features/coupons.md` each test covers |
 | `npm run heals` | Every agent change to `tests/`: allowed and blocked |
+| `npm run evidence` | One page for the engineer, `results/evidence.html`: criteria, agent edits, failures, bug drafts. Run `npm run test:all` first |
 | `npm run scan` | The commit-time quality gate, by hand |
 | `npm run check:pages` | Page objects against `docs/standards/page-objects.md` |
 | `npm run regression -- 2 7` | Only the tests for AC-2 and AC-7 (add `--list` to preview) |
+| `npm run demo:report` | All in one: run every coupon test, build the evidence page, open both reports. Run it after the agent has finished |
 | `npm run demo:reset` | Undo everything a demo changed |
 | `npm run save-backup -- <folder>` | Copy the agents' real outputs to a folder outside the repo |
 | `npm run typecheck` | TypeScript check |
@@ -82,7 +84,7 @@ http://localhost:3000.
 | 4. Agents | `.claude/agents/playwright-test-*.md` | Playwright planner, generator and healer, each with a project rules block |
 | 5. Connected tools | `.mcp.json`, `package.json` | Playwright MCP (the live browser) and the command line |
 | 6. Quality gates | `.claude/hooks/`, `.githooks/`, `scripts/`, `.github/workflows/` | Checks on every change to `tests/`, with no AI |
-| 7. Evidence | `specs/`, `results/`, `bugs/`, the `@AC-n` tags | Plans, coverage per criterion, run results and bug drafts for the engineer to review |
+| 7. Evidence | `specs/`, `results/`, `bugs/`, the `@AC-n` tags | Plans, coverage per criterion, run results and bug drafts, on one page for the engineer to review (`npm run evidence`) |
 
 The box wraps an ordinary Playwright framework: `tests/` holds the specs, the fixture and the page object.
 
@@ -91,10 +93,17 @@ Also: `docs/standards/page-objects.md` (how page objects are written), `prompts/
 ## The demos
 
 Run `npm test`, then follow `prompts/talk1-ai-native-demo.md`. Watch what the agent changes,
-and what it is not allowed to change.
+and what it is not allowed to change. When the agent has finished, `npm run demo:report` runs every
+test and opens the evidence page and the Playwright report.
 
-The branch **`demo/ui-change`** renames the shop's "Apply coupon" button to "Apply". The
-healer may fix that locator; the SAVE10 test must still fail for the real reason.
+For the healer demo, this command renames the shop's "Apply coupon" button to "Apply":
+
+```bash
+git restore --source=origin/demo/ui-change-ac app/public/index.html
+```
+
+The healer may fix that locator; the SAVE10 test must still fail for the real reason.
+`npm run demo:reset` puts the button name back.
 
 ## Quality gates the machine enforces
 

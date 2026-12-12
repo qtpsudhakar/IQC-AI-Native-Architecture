@@ -20,9 +20,9 @@ with `git diff tests/` before anything else.
 ## 3. The engineer's job
 Show `git diff` (no test changed) and the bug draft in `bugs/`. You decide.
 
-## 4. Heal the path, not the check (branch demo/ui-change)
+## 4. Heal the path, not the check (the button is renamed)
 ```
-git switch demo/ui-change
+git restore --source=origin/demo/ui-change-ac app/public/index.html
 npm test
 ```
 The shop's button now reads "Apply" instead of "Apply coupon", so every coupon test
@@ -33,4 +33,11 @@ What the room should see: the healer fixes the locator in `tests/pages/checkout.
 (allowed by the hook), re-runs, and SAVE10 *still* fails: ₹800 instead of ₹900. If it
 tries to change the assertion, the hook blocks it. Show `npm run heals`.
 
-Then: `npm run demo:reset && git switch main`.
+## 5. Show the evidence
+```
+npm run demo:report
+```
+Runs every coupon test, builds `results/evidence.html` and opens it with the Playwright report.
+No AI writes the evidence page: it collects the facts, and the engineer gives the verdict.
+
+Afterwards: `npm run demo:reset`.

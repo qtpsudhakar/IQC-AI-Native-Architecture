@@ -21,13 +21,14 @@ assertion, and `npm run heals` lists the blocked attempt.
 
 **Idea:** a healer may fix a locator, never an assertion.
 
-1. `git switch demo/ui-change`. The shop's button now says "Apply" instead of "Apply coupon".
+1. Run `git restore --source=origin/demo/ui-change-ac app/public/index.html`.
+   The shop's button now says "Apply" instead of "Apply coupon".
 2. Run `npm test` and read why every coupon test fails.
 3. Ask the `playwright-test-healer` agent to fix the tests.
 
 **Done when** the locator in `tests/pages/checkout.page.ts` is fixed, the SAVE10 test
 still fails for the real reason (₹800 instead of ₹900), and you can explain why that is
-correct. Then `npm run demo:reset && git switch main`.
+correct. Then `npm run demo:reset`.
 
 ## 3. Find both failures (15 minutes)
 
