@@ -14,4 +14,4 @@ description: Use when turning a user story or feature document into test scenari
    and the AC number it covers.
 5. Save to `specs/<feature>.md` with a coverage table (AC → scenario).
 6. End with "Questions for the engineer" and "Status: waiting for approval".
-   Do not write test code until the lead approves.
+   Do not write test code until the engineer approves.
