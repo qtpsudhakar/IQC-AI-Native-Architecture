@@ -11,9 +11,11 @@
     "typecheck": "tsc --noEmit",
     "coverage": "node scripts/coverage.mjs",
     "heals": "node scripts/heal-log.mjs",
+    "evidence": "node scripts/evidence.mjs",
     "scan": "node scripts/scan-tests.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "regression": "node scripts/regression.mjs",
+    "demo:report": "node scripts/demo-report.mjs",
     "demo:reset": "node scripts/demo-reset.mjs",
     "save-backup": "node scripts/save-backup.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0"

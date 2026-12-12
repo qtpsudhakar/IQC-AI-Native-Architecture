@@ -17,5 +17,5 @@ description: Use after review-change, to choose and run the regression tests for
    acceptance criterion, the trace path of each failure, and the classification of each failure.
 7. End with what needs the engineer's decision.
 
-The full suite (`npm run test:all`) still runs on every commit in CI. This selection is
+Run the full suite (`npm run test:all`) before a release. This selection is
 the fast answer for one change, not a replacement for it.
